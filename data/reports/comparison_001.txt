@@ -1,0 +1,18 @@
+================================================================================
+            ECHO - DUAL INDIVIDUAL COMPARISON REPORT
+================================================================================
+Timestamp : 2026-11-18 21:20:54
+Scenario  : Unexpected Danger (ID #3)
+
+Subject 1 : Jordan Lee (Responder) (Fear=25, Trust=75, Stress=30, Energy=90, Curio=45, Exp=+35)
+Subject 2 : Sam Taylor (Diplomat) (Fear=30, Trust=85, Stress=35, Energy=60, Curio=70, Exp=+15)
+
+Action Scores:
+  1) Investigate the situation    | Jordan Lee (Responder):  78 | Sam Taylor (Diplomat):  72
+  2) Move away / Leave the area   | Jordan Lee (Responder):  77 | Sam Taylor (Diplomat):  69
+  3) Call emergency services      | Jordan Lee (Responder):  84 | Sam Taylor (Diplomat):  82
+  4) Take cover and hide          | Jordan Lee (Responder):  38 | Sam Taylor (Diplomat):  34
+
+Predicted Decision 1 : Call emergency services
+Predicted Decision 2 : Call emergency services
+================================================================================

@@ -1,0 +1,18 @@
+================================================================================
+            ECHO - INDIVIDUAL SIMULATION REPORT
+================================================================================
+Timestamp : 2026-11-18 21:22:13
+Subject   : Dr. Evelyn Reed (Scientist) (ID #5)
+Scenario  : Unexpected Danger (ID #3)
+Conditions: Danger=80% | TimePress=65% | Ambiguity=75% | Social=15%
+Noise Mod : Enabled
+
+Action Scores:
+  1) Investigate the situation    :  80/100
+  2) Move away / Leave the area   :  76/100
+  3) Call emergency services      :  81/100
+  4) Take cover and hide          :  34/100
+
+Predicted Decision : Call emergency services
+Behavioral Logic   : Predicted 'Call emergency services'. Decisive factors: Trust (+180 contribution, level=60) and Stress (+55 contribution, level=55). Experience bias: +75. Danger=80%, Pressure=65%.
+================================================================================

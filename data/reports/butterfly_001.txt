@@ -1,0 +1,26 @@
+================================================================================
+            ECHO - BUTTERFLY EFFECT SIMULATION REPORT
+================================================================================
+Timestamp : 2026-11-18 21:14:36
+Scenario  : Unexpected Danger (ID #3)
+Context   : A sudden loud explosive crash echoes from the adjacent room without warning.
+
+BEHAVIORAL ATTRIBUTE DELTAS:
+  Factor       Baseline [A]   Altered [B]    Delta
+  Fear               20             85         +65
+  Trust              50             50          +0
+  Stress             30             75         +45
+  Energy             80             80          +0
+  Curiosity          75             75          +0
+
+PREDICTED OUTCOMES:
+  Decision [A]: Move away / Leave the area
+  Decision [B]: Move away / Leave the area
+  Result      : IDENTICAL
+
+REASONING [A]:
+  Predicted 'Move away / Leave the area'. Decisive factors: Energy (+160 contribution, level=80) and Curiosity (-75 contribution, level=75). Experience bias: +30. Danger=80%, Pressure=70%.
+
+REASONING [B]:
+  Predicted 'Move away / Leave the area'. Decisive factors: Fear (+255 contribution, level=85) and Energy (+160 contribution, level=80). Experience bias: +30. Danger=80%, Pressure=70%.
+================================================================================

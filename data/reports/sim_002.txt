@@ -1,0 +1,18 @@
+================================================================================
+            ECHO - INDIVIDUAL SIMULATION REPORT
+================================================================================
+Timestamp : 2026-11-18 21:20:54
+Subject   : Alex Carter (Analyst) (ID #1)
+Scenario  : Emergency Evacuation (ID #1)
+Conditions: Danger=85% | TimePress=90% | Ambiguity=40% | Social=35%
+Noise Mod : Disabled
+
+Action Scores:
+  1) Evacuate immediately         :  74/100
+  2) Warn and assist others       :  71/100
+  3) Investigate smoke source     :  65/100
+  4) Freeze and await instructions :  50/100
+
+Predicted Decision : Evacuate immediately
+Behavioral Logic   : Predicted 'Evacuate immediately'. Decisive factors: Energy (+124 contribution, level=62) and Fear (+98 contribution, level=49). Experience bias: +63. Danger=85%, Pressure=90%.
+================================================================================

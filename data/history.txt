@@ -1,0 +1,27 @@
+1|Alex Carter (Analyst)|1|Emergency Evacuation|0|Evacuate immediately|45|55|40|65|85|20|2026-11-18 21:14:28
+991|Simulation Subject A (Composed)|3|Unexpected Danger|1|Move away / Leave the area|20|50|30|80|75|10|2026-11-18 21:14:36
+992|Simulation Subject B (Agitated)|3|Unexpected Danger|1|Move away / Leave the area|85|50|75|80|75|10|2026-11-18 21:14:36
+991|Simulation Subject A (Composed)|3|Unexpected Danger|0|Investigate the situation|20|50|30|80|75|10|2026-11-18 21:15:40
+992|Simulation Subject B (Agitated)|3|Unexpected Danger|1|Move away / Leave the area|85|50|75|80|75|10|2026-11-18 21:15:40
+1|Alex Carter (Analyst)|1|Emergency Evacuation|0|Evacuate immediately|49|55|45|62|85|21|2026-11-18 21:20:54
+2|Jordan Lee (Responder)|3|Unexpected Danger|2|Call emergency services|25|75|30|90|45|35|2026-11-18 21:20:54
+3|Sam Taylor (Diplomat)|3|Unexpected Danger|2|Call emergency services|30|85|35|60|70|15|2026-11-18 21:20:54
+1|Alex Carter (Analyst)|1|Emergency Evacuation|0|Evacuate immediately|53|55|50|59|85|22|2026-11-18 21:20:54
+2|Jordan Lee (Responder)|1|Emergency Evacuation|1|Warn and assist others|25|75|30|90|45|35|2026-11-18 21:20:54
+3|Sam Taylor (Diplomat)|1|Emergency Evacuation|1|Warn and assist others|30|85|35|60|70|15|2026-11-18 21:20:54
+4|Morgan Vance (Novice)|1|Emergency Evacuation|0|Evacuate immediately|85|25|80|70|30|-25|2026-11-18 21:20:54
+1|Alex Carter (Analyst)|2|Suspicious Activity|2|Observe quietly from distance|55|55|53|57|85|23|2026-11-18 21:20:54
+2|Jordan Lee (Responder)|2|Suspicious Activity|1|Report to security authority|27|75|33|88|45|36|2026-11-18 21:20:54
+3|Sam Taylor (Diplomat)|2|Suspicious Activity|1|Report to security authority|32|85|38|58|70|16|2026-11-18 21:20:54
+4|Morgan Vance (Novice)|2|Suspicious Activity|1|Report to security authority|87|25|83|68|30|-24|2026-11-18 21:20:54
+1|Alex Carter (Analyst)|3|Unexpected Danger|2|Call emergency services|57|55|56|55|85|24|2026-11-18 21:20:54
+2|Jordan Lee (Responder)|3|Unexpected Danger|2|Call emergency services|29|75|36|86|45|37|2026-11-18 21:20:54
+3|Sam Taylor (Diplomat)|3|Unexpected Danger|2|Call emergency services|34|85|41|56|70|17|2026-11-18 21:20:54
+4|Morgan Vance (Novice)|3|Unexpected Danger|1|Move away / Leave the area|89|25|86|66|30|-23|2026-11-18 21:20:54
+1|Alex Carter (Analyst)|4|Social Interaction|0|Engage enthusiastically|59|55|59|53|85|25|2026-11-18 21:20:54
+2|Jordan Lee (Responder)|4|Social Interaction|0|Engage enthusiastically|31|75|39|84|45|38|2026-11-18 21:20:54
+3|Sam Taylor (Diplomat)|4|Social Interaction|0|Engage enthusiastically|36|85|44|54|70|18|2026-11-18 21:20:54
+4|Morgan Vance (Novice)|4|Social Interaction|2|Hover and observe periphery|91|25|89|64|30|-22|2026-11-18 21:20:54
+5|Dr. Evelyn Reed (Scientist)|3|Unexpected Danger|2|Call emergency services|35|60|55|80|95|25|2026-11-18 21:22:13
+5|Dr. Evelyn Reed (Scientist)|3|Unexpected Danger|2|Call emergency services|39|60|60|77|95|26|2026-11-18 21:22:21
+4|Morgan Vance (Novice)|3|Unexpected Danger|1|Move away / Leave the area|93|25|92|62|30|-21|2026-11-18 21:22:21

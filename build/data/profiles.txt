@@ -1,0 +1,4 @@
+1|Alex Carter (Analyst)|45|55|40|65|85|20|0|1
+2|Jordan Lee (Responder)|25|75|30|90|45|35|0|1
+3|Sam Taylor (Diplomat)|30|85|35|60|70|15|0|1
+4|Morgan Vance (Novice)|85|25|80|70|30|-25|0|1

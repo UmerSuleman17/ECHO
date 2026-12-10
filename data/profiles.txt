@@ -1,0 +1,5 @@
+1|Alex Carter (Analyst)|61|55|62|51|85|26|6|1
+2|Jordan Lee (Responder)|33|75|42|82|45|39|4|1
+3|Sam Taylor (Diplomat)|38|85|47|52|70|19|4|1
+4|Morgan Vance (Novice)|93|25|92|62|30|-21|4|1
+5|Dr. Evelyn Reed (Scientist)|39|60|60|77|95|26|1|1

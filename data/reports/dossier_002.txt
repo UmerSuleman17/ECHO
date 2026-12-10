@@ -1,0 +1,29 @@
+================================================================================
+        ECHO - HUMAN BEHAVIOR & DECISION SIMULATION SYSTEM
+                 COMPREHENSIVE DOSSIER REPORT
+================================================================================
+Generated at : 2026-11-18 21:20:54
+Total Profiles Loaded : 4
+Total Scenarios Active: 5
+Total Simulations Run : 24
+
+--------------------------------------------------------------------------------
+POPULATION SUMMARY:
+--------------------------------------------------------------------------------
+  [#1] Alex Carter (Analyst)    | Fear: 61 Trust: 55 Stress: 62 Energy: 51 Curio: 85 Exp:+26
+  [#2] Jordan Lee (Responder)   | Fear: 33 Trust: 75 Stress: 42 Energy: 82 Curio: 45 Exp:+39
+  [#3] Sam Taylor (Diplomat)    | Fear: 38 Trust: 85 Stress: 47 Energy: 52 Curio: 70 Exp:+19
+  [#4] Morgan Vance (Novice)    | Fear: 93 Trust: 25 Stress: 92 Energy: 62 Curio: 30 Exp:-21
+
+--------------------------------------------------------------------------------
+SCENARIO OVERVIEW:
+--------------------------------------------------------------------------------
+  [#1] Emergency Evacuation       | Danger: 85% TimePress: 90% Ambiguity: 40% Social: 35%
+  [#2] Suspicious Activity        | Danger: 45% TimePress: 30% Ambiguity: 80% Social: 25%
+  [#3] Unexpected Danger          | Danger: 80% TimePress: 65% Ambiguity: 75% Social: 15%
+  [#4] Social Interaction         | Danger: 10% TimePress: 20% Ambiguity: 50% Social: 75%
+  [#5] High-Pressure Decision     | Danger: 50% TimePress: 95% Ambiguity: 60% Social: 80%
+
+================================================================================
+"Every Decision Leaves a Pattern. Every Pattern Tells a Story."
+================================================================================

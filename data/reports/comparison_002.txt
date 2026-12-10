@@ -1,0 +1,18 @@
+================================================================================
+            ECHO - DUAL INDIVIDUAL COMPARISON REPORT
+================================================================================
+Timestamp : 2026-11-18 21:22:21
+Scenario  : Unexpected Danger (ID #3)
+
+Subject 1 : Dr. Evelyn Reed (Scientist) (Fear=39, Trust=60, Stress=60, Energy=77, Curio=95, Exp=+26)
+Subject 2 : Morgan Vance (Novice) (Fear=93, Trust=25, Stress=92, Energy=62, Curio=30, Exp=-21)
+
+Action Scores:
+  1) Investigate the situation    | Dr. Evelyn Reed (Scientist):  78 | Morgan Vance (Novice):  33
+  2) Move away / Leave the area   | Dr. Evelyn Reed (Scientist):  78 | Morgan Vance (Novice):  89
+  3) Call emergency services      | Dr. Evelyn Reed (Scientist):  81 | Morgan Vance (Novice):  68
+  4) Take cover and hide          | Dr. Evelyn Reed (Scientist):  38 | Morgan Vance (Novice):  57
+
+Predicted Decision 1 : Call emergency services
+Predicted Decision 2 : Move away / Leave the area
+================================================================================
