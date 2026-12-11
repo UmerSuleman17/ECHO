@@ -1,271 +1,272 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
-## ECHO – Human Behavior & Decision Simulation System
+## ECHO 2.0 – Human Behavior & Decision Simulation System
+
+> **"Every Decision Leaves a Pattern. Every Pattern Tells a Story."**
 
 **Project Category:** Programming Fundamentals – Group Project  
-**Programming Language:** C++ (Standard C++17)  
-**Application Type:** Rule-Based Simulation System  
-**Platform:** Desktop / Console Application  
-**Version:** 1.0  
+**Version:** 2.0 (Full-Stack Desktop Web Application)  
+**Architecture:** React.js + Material UI (MUI) Frontend · C++17 Crow REST API · Existing ECHO Core Engine  
+**Prepared:** 11 December 2026  
 
 ---
 
-## 1. Project Overview
+## 1. Executive Summary
 
-**ECHO (Human Behavior & Decision Simulation System)** is a C++-based simulation application designed to explore how individuals make decisions under different real-world circumstances.
+**ECHO** is a rule-based human behavior and decision simulation system designed to demonstrate how psychological traits, past experiences, and environmental pressures influence human decisions in challenging real-world situations.
 
-Human decisions are influenced by multiple factors, including emotional states, environmental conditions, previous experiences, and individual characteristics. ECHO simulates these factors to demonstrate how changes in circumstances can influence human behavior.
+**ECHO 2.0** upgrades the existing C++17 console application into a modern graphical desktop/web experience using **React.js + Material UI (MUI) + Recharts** backed by a **C++17 Crow REST API** that calls the existing ECHO simulation engine directly.
 
-The system creates virtual individuals with different behavioral characteristics, exposes them to simulated situations, evaluates their possible responses, and generates behavioral analysis reports.
+Users can:
+- Create, search, filter, and manage virtual human profiles with configurable behavioral attributes.
+- Explore the five predefined real-world scenarios and their `[Action × Factor]` decision matrices.
+- Run behavioral simulations powered directly by the C++17 decision engine.
+- Understand *why* a decision was predicted via dominant factor attribution and experience bias breakdowns.
+- Run controlled **Butterfly Effect** experiments by modifying a single behavioral factor and comparing baseline vs. modified outcomes.
+- Compare multiple virtual individuals side-by-side under identical conditions.
+- Analyze historical simulation patterns using interactive **Recharts** visualizations.
+- Review saved simulation history and generate/export `.txt` reports.
 
-The primary objective is to develop an interactive simulation system using fundamental C++ programming concepts without relying on external AI services or machine learning libraries.
+**Core Principle:** The existing C++17 decision engine remains the single source of truth. The React frontend never re-implements scoring formulas—every score, explanation, prediction, chart, and report comes from real C++ engine execution and local storage.
 
 ---
 
 ## 2. Problem Statement
 
-In real-world situations, individuals often respond differently to identical circumstances because of differences in their emotional states, experiences, and behavioral characteristics.
-
-Understanding these differences can help explore decision-making patterns in areas such as emergency response, public safety, and social behavior.
-
-ECHO addresses this concept through a rule-based simulation environment where different individuals can be exposed to identical scenarios and their possible decisions can be compared and analyzed.
+Human decisions are shaped by interacting internal states (fear, trust, stress, energy, curiosity), cumulative experience, and external environmental conditions (danger, time pressure, ambiguity, social pressure). Understanding how a minor shift in one factor flips a decision is difficult when observed solely through static terminal text. ECHO 2.0 solves this by pairing the deterministic C++17 simulation engine with an interactive analytical UI.
 
 ---
 
-## 3. Project Objectives
+## 3. Product Objectives
 
-- Develop a virtual human profile generation system.
-- Simulate different emotional and behavioral characteristics.
-- Implement a decision-making engine using logical conditions and mathematical calculations.
-- Analyze behavioral patterns based on previous decisions.
-- Demonstrate how changing circumstances influence individual decisions.
-- Generate reports containing simulation results and behavioral analysis.
-- Apply fundamental C++ programming concepts to solve a real-world-inspired problem.
+| Objective | Expected Outcome |
+|---|---|
+| Graphical Experience | Replace terminal-only menus with an interactive React + MUI dashboard |
+| Profile Management | Full CRUD, search, filtering, and personality archetype presets |
+| Scenario Simulation | Execute simulations across all 5 predefined real-world scenarios |
+| Behavioral Analysis | Display dominant factor contributions, experience bias, and environmental modifiers |
+| Butterfly Effect | Side-by-side controlled A/B comparison changing one behavioral factor |
+| Profile Comparison | Compare two or more profiles under identical scenario conditions |
+| Data Visualization | Interactive charts (Radar, Bar, Donut, Line, Horizontal Bar) from stored records |
+| Local Persistence | Preserve profiles, simulation history, and `.txt` reports in `data/` |
 
 ---
 
 ## 4. Target Users
 
-1. Students learning programming and simulation concepts.
-2. Educational institutions demonstrating decision-making systems.
-3. Individuals interested in understanding simulated human behavior.
-4. Researchers or educators exploring hypothetical behavioral scenarios.
+- **Primary Users:** Students and instructors studying programming fundamentals, modular systems, logical decision rules, and simulation concepts.
+- **Secondary Users:** Anyone exploring rule-based behavioral modeling and sensitivity analysis.
+
+> **Disclaimer:** ECHO is an educational, rule-based simulation system. It is **not** a scientifically validated tool for psychological diagnosis, clinical assessment, or predicting real-world human behavior.
 
 ---
 
-## 5. Core Features and Functional Requirements
+## 5. Confirmed Technology Stack
 
-### FR-01: Human Profile Generation
+| Layer | Technology | Role |
+|---|---|---|
+| Frontend | **React.js (JavaScript)** | Component-based interactive UI |
+| UI Framework | **Material UI (MUI v6)** | Dark-navy theme, sidebar navigation, sliders, cards, tables, modals |
+| Build Tool | **Vite** | Fast development server and production bundling |
+| Data Visualization | **Recharts** | Radar, Bar, Donut/Pie, Line, and Horizontal Bar charts |
+| Backend | **C++17** | Existing ECHO simulation engine and core logic |
+| API Framework | **Crow (C++)** | Embedded HTTP REST + JSON API server |
+| Communication | **REST API + JSON** | Connects React frontend to C++17 engine |
+| Persistence | **Local File System** | `data/profiles.txt`, `data/history.txt`, `data/reports/*.txt` |
 
-The system shall allow users to create virtual individuals with unique characteristics.
-
-Each profile contains:
-- Unique Profile ID
-- Name
-- Fear Level (0–100)
-- Trust Level (0–100)
-- Stress Level (0–100)
-- Energy Level (0–100)
-- Curiosity Level (0–100)
-- Previous Experience (-50 to +50)
-
-The system shall support multiple virtual individuals (up to 100 profiles), with full create, list, update, deactivate/delete, and default archetype seeding operations.
-
-### FR-02: Scenario-Based Simulation
-
-The system shall provide different predefined scenarios:
-1. **Emergency Evacuation**
-2. **Suspicious Activity**
-3. **Unexpected Danger**
-4. **Social Interaction**
-5. **High-Pressure Decision**
-
-Users shall be able to select a scenario, inspect or modify environmental conditions (Danger, Time Pressure, Ambiguity, Social Pressure), and assign one or more virtual individuals to it.
-
-### FR-03: Decision Prediction Engine
-
-The system shall evaluate the individual's behavioral characteristics and scenario conditions.
-
-It shall:
-- Calculate possible decision scores using 2D weight matrices, environmental modifiers, and action-specific experience sensitivity (`expWeights`).
-- Evaluate different available actions.
-- Identify the highest-scoring possible action (with deterministic tie-breaking).
-- Display the predicted response.
-- Explain which factors influenced the result.
-
-The prediction engine shall use predefined rules and scoring formulas rather than machine learning.
-
-### FR-04: Behavioral Pattern Analysis
-
-The system shall maintain a record of previous decisions.
-
-It shall:
-- Identify repeated decision patterns and repeat rates.
-- Track changes in emotional states (averages, min/max ranges, and net shifts).
-- Analyze how previous experiences influence subsequent decisions across experience tiers (-40 / 0 / +40).
-- Display behavioral and population statistics.
-
-### FR-05: Simulation Comparison and Reporting
-
-The system shall allow users to compare different simulation outcomes.
-
-It shall:
-- Compare two individuals in the same scenario.
-- Compare one individual under different circumstances.
-- Run batch simulations across all active profiles for a chosen scenario.
-- Display changes in predicted decisions.
-- Generate summarized simulation, comparison, Butterfly Effect, and dossier reports.
-- Save reports to `data/reports/` for future reference.
+### Technology Restrictions
+- **No** Qt, Flutter, or Python backend.
+- **No** external AI APIs or machine-learning libraries.
+- **No** mandatory online database or user authentication system.
 
 ---
 
-## 6. Advanced Feature: The Butterfly Effect
+## 6. Application Architecture
 
-The Butterfly Effect is a special simulation feature that demonstrates how a small change in one behavioral factor can produce a different decision.
+```mermaid
+flowchart TD
+    A["User"] --> B["React Frontend"]
+    B --> C["Material UI + Recharts"]
+    C --> D["REST API (JSON)"]
+    D --> E["C++17 Backend - Crow"]
+    E --> F["Existing ECHO C++ Engine"]
+    F --> G["Decision & Simulation Engine"]
+    F --> H["Profile & Scenario Management"]
+    F --> I["Behavioral Analysis"]
+    E --> J["Local File Storage (data/)"]
+```
 
-### Example (Unexpected Danger Scenario)
-
-**Simulation A (Composed):**
-- Fear: 20
-- Stress: 30
-- Energy: 80
-- Predicted decision: **Investigate the situation**
-
-**Simulation B (Agitated):**
-- Fear: 85
-- Stress: 75
-- Energy: 80
-- Predicted decision: **Move away / Leave the area**
-
-Both individuals encounter the same scenario, but changing their emotional states produces different outcomes. The system displays both outcomes, score shifts, and explains the differences.
+**Architecture Rule:** The React UI never computes decision scores or factor attributions on the client. All evaluations call the Crow REST API, which invokes `evaluateDecision()`, `loadScenarios()`, `loadProfiles()`, `saveProfiles()`, `recordHistory()`, `saveHistoryRecord()`, and `saveReport()` from the existing C++17 core.
 
 ---
 
-## 7. System Modules
+## 7. Application Navigation
 
-The application is divided into the following modules:
+The application uses a persistent left sidebar (`240px`), compact top header bar, and responsive central workspace (`min 1280×720` target, responsive on smaller screens):
 
-1. **Main Menu Module (`src/main.cpp`):** Provides access to all system functionalities.
-2. **Profile Management Module (`src/profile.h`, `src/profile.cpp`):** Creates, displays, updates, and manages virtual individuals.
-3. **Scenario Management Module (`src/scenario.h`, `src/scenario.cpp`):** Provides predefined situations, weight matrices, and environmental conditions.
-4. **Decision Engine Module (`src/decision.h`, `src/decision.cpp`):** Calculates and predicts possible decisions.
-5. **Behavior Analysis Module (`src/analysis.h`, `src/analysis.cpp`):** Examines previous decisions, trends, experience impact, and behavioral patterns.
-6. **Simulation Module (`src/simulation.h`, `src/simulation.cpp`):** Executes standard, Butterfly Effect, comparison, and batch simulation cycles.
-7. **File Management Module (`src/fileio.h`, `src/fileio.cpp`):** Stores profiles, simulation histories, and generated reports.
-8. **Console UI & Utilities (`src/ui.h/.cpp`, `src/utils.h/.cpp`, `src/common.h`):** Shared structures, input validation, formatting, timestamps, and RNG helpers.
-
----
-
-## 8. Programming Requirements
-
-The project is developed using standard C++ and fundamental programming concepts:
-
-| Programming Concept | Application |
+| Navigation Item | Purpose |
 |---|---|
-| Variables and Data Types | Store behavioral attributes and environmental conditions |
-| Conditional Statements | Evaluate decisions, validate ranges, resolve tie-breaks |
-| Loops | Execute menu navigation, matrix scoring, and history analysis |
-| Functions | Implement modular system operations across modules |
-| Arrays | Manage multiple profiles, history logs, and action lists |
-| 2D Arrays | Store scenario `[action][factor]` weight matrices and pattern grids |
-| Structures (`struct`) | Represent `Profile`, `Scenario`, `DecisionResult`, `HistoryRecord` |
-| File Handling | Save and retrieve profiles, history logs, and `.txt` reports |
-| Strings | Handle names, scenario descriptions, and timestamps |
-| Random Number Generation | Introduce optional controlled scenario variation |
-| Mathematical Operations | Calculate weighted decision scores, clamping, and statistics |
-
-The implementation prioritizes procedural programming and avoids external libraries or frameworks.
+| **Dashboard** | Live overview stats, attribute distribution, quick actions, and recent activity |
+| **Human Profiles** | Create, view, edit, delete, search, filter, and seed virtual individuals |
+| **Scenario Library** | Browse the 5 predefined scenarios, view weight matrices, and adjust session conditions |
+| **Run Simulation** | Guided workflow to evaluate a profile in a scenario and inspect full scoring breakdown |
+| **Butterfly Effect** | Controlled A/B single-factor (or multi-factor) sensitivity simulator |
+| **Compare Profiles** | Compare 2+ profiles under identical scenario conditions with Radar & Bar charts |
+| **Behavioral Analytics** | Interactive Recharts visualizations derived from stored simulation history |
+| **Simulation History** | Searchable, filterable, sortable history log with detail inspection and delete/export |
+| **Reports** | Generate, browse, preview, and download `.txt` reports |
+| **Settings** | Application info, version, data paths, reset profiles, and clear history (with confirmation) |
 
 ---
 
-## 9. User Workflow
+## 8. Functional Requirements
 
-1. User launches ECHO.
-2. User selects Profile Management.
-3. User creates or selects a virtual individual.
-4. User selects a predefined scenario.
-5. The system evaluates behavioral characteristics.
-6. The Decision Engine calculates possible responses.
-7. The system displays the predicted decision and top contributing factors.
-8. User can modify an emotional factor (Butterfly Effect) and repeat the simulation.
-9. The system compares both outcomes.
-10. User generates and saves the final report.
+### FR-01 — Dashboard
+- Displays real statistics computed from stored data: **Total Active Profiles**, **Total Simulations**, **Available Scenarios (5)**, and **Recent Activity**.
+- Displays Behavioral Attribute Distribution chart, Most Frequent Scenarios, and Recent Simulation Outcomes.
+- Quick action buttons: *Create New Profile*, *Browse Scenarios*, *Run Simulation*, *View History*.
 
----
+### FR-02 — Human Profile Management
+- Operations: **Create**, **View**, **Edit**, **Delete (Deactivate)** with confirmation, **Search** by name/ID, **Filter** by archetype/experience tier, and **Reset/Seed Defaults**.
+- Profile attributes aligned with C++ `struct Profile`:
+  - `id` (unique integer), `name` (non-empty, pipe-sanitized)
+  - Optional UI metadata stored alongside (`age`, `archetype`, `createdAt`) without breaking `data/profiles.txt` compatibility
+  - `fear` (`0–100`), `trust` (`0–100`), `stress` (`0–100`), `energy` (`0–100`), `curiosity` (`0–100`)
+  - `experience` (`-50` to `+50`)
+  - `decisionsMade`, `active`
+- Optional **Personality Archetype Presets**: *Cautious*, *Confident*, *Curious*, *Trusting*, *Analytical* (populates sliders while remaining fully customizable).
+- Deleting a profile deactivates it (`active = false`) without erasing historical simulation records.
 
-## 10. Non-Functional Requirements
+### FR-03 — Scenario Library
+- Displays the 5 existing predefined scenarios from `src/scenario.cpp`:
+  1. **Emergency Evacuation** (Danger 85%, Time Pressure 90%, Ambiguity 40%, Social 35%)
+  2. **Suspicious Activity** (Danger 45%, Time Pressure 30%, Ambiguity 80%, Social 25%)
+  3. **Unexpected Danger** (Danger 80%, Time Pressure 65%, Ambiguity 75%, Social 15%)
+  4. **Social Interaction** (Danger 10%, Time Pressure 20%, Ambiguity 50%, Social 75%)
+  5. **High-Pressure Decision** (Danger 50%, Time Pressure 95%, Ambiguity 60%, Social 80%)
+- Displays full description, environmental parameters, available actions, `[Action × (Factor + Experience)]` weight matrix, and *Run Scenario* button.
+- Supports session-level environmental condition adjustments and reset to defaults.
 
-- **Performance:** Executes simulations and calculations instantaneously in console memory.
-- **Usability:** Simple, organized console interface with clear numbered menus and tables.
-- **Reliability:** Validates all integer, character, and string inputs without crashing on invalid entries.
-- **Data Persistence:** Profiles (`data/profiles.txt`), simulation history (`data/history.txt`), and reports (`data/reports/`) remain available after restarting.
-- **Maintainability:** Source code is organized into separate headers and logical modules under `src/`.
-- **Portability:** Compiles cleanly using any standard C++17 compiler (`g++`, `clang++`).
+### FR-04 — Run Simulation Workspace
+- Guided steps: Select Profile → Select Scenario → Review Conditions & Optional Controlled Noise (`enableVariation`) → Click **Run Simulation** → View Results → Optional Save to History / Apply Post-Decision State Shift / Generate `.txt` Report.
+- Displays **Predicted Decision**, normalized **Action Scores (`0–100`)**, **Dominant Behavioral Factors**, **Environmental Factors**, **Experience Impact (`expWeights[a] * experience * 2`)**, and **Simulation Summary**.
+- **Rule:** Never fabricates confidence percentages or scientific claims; displays only metrics computed by `evaluateDecision()`.
 
----
+### FR-05 — Butterfly Effect Simulator
+- Select Profile + Scenario → View Baseline Simulation `[A]` → Modify **one** behavioral factor (or switch to Multi-Factor / PRD Benchmark preset) → Run Modified Simulation `[B]`.
+- Displays Original vs. Modified values, delta, Decision `[A]` vs. Decision `[B]`, action score shifts, and whether outcomes **diverged** or remained **identical**.
+- Never overwrites the original stored profile.
+- Allows saving results to history and exporting a Butterfly Effect `.txt` report.
 
-## 11. Scope of the Project
+### FR-06 — Compare Profiles
+- Select 2 or more active profiles + 1 scenario → Evaluates every selected profile under identical conditions using the C++ engine.
+- Displays side-by-side decision cards, a **Radar Chart** of profile attributes, and a grouped **Bar Chart** of action scores.
+- Supports saving a Dual/Multi-Profile Comparison `.txt` report.
 
-### In Scope
-- Virtual human profile generation.
-- Emotional and behavioral attribute management.
-- Predefined real-world-inspired scenarios.
-- Rule-based decision prediction.
-- Behavioral pattern analysis.
-- Simulation comparison and Butterfly Effect testing.
-- File-based data storage and report generation.
+### FR-07 — Behavioral Analytics
+- Generates charts strictly from actual stored `data/history.txt` and `data/profiles.txt` records (showing clear empty states when no history exists):
+  - **Radar Chart:** Mean or selected profile behavioral attributes.
+  - **Bar Chart:** Action score / outcome comparison.
+  - **Donut Chart:** Predicted decision distribution.
+  - **Line Chart:** Simulation activity & emotional state trends over time.
+  - **Horizontal Bar Chart:** Scenario usage frequency.
+- Includes **Experience Impact Analysis** comparing Novice (`-40`), Neutral (`0`), and Veteran (`+40`) tiers across all 5 scenarios.
 
-### Out of Scope
-- Real human psychological diagnosis.
-- Actual human behavior prediction.
-- Machine learning and neural networks.
-- Facial recognition or biometric monitoring.
-- Real-time surveillance.
-- External AI API integration.
-- Scientifically validated psychological assessments.
+### FR-08 — Simulation History
+- Displays saved records (`Timestamp`, `Profile`, `Scenario`, `Predicted Decision`, `Fear/Stress/Energy/Trust/Curiosity/Experience` snapshots).
+- Supports search, filter by profile, filter by scenario, sort by date, view detail modal, delete individual records, and export.
 
----
+### FR-09 — Reports & Export
+- Lists, previews, generates, and downloads `.txt` reports from `data/reports/` (Individual Simulation, Butterfly Effect, Profile Comparison, and System Dossier).
+- Supports browser print / PDF print view (`window.print()`).
 
-## 12. Expected Deliverables
-
-1. A functional C++ console application.
-2. A virtual human profile management system.
-3. Multiple predefined simulation scenarios.
-4. A working rule-based decision engine.
-5. Behavioral analysis and comparison functionality.
-6. File-based data storage.
-7. Simulation result reports.
-8. Complete C++ source code and project documentation.
-
----
-
-## 13. Expected Outcome
-
-The final product is an interactive C++ human behavior and decision simulation system capable of generating virtual individuals, simulating their responses to different situations, evaluating possible decisions, identifying behavioral patterns, and comparing simulation outcomes.
-
-ECHO demonstrates how fundamental programming concepts can be combined to develop a practical simulation system inspired by real-world decision-making challenges.
+### FR-10 — Settings & Application Information
+- Displays ECHO 2.0 version, team credits, motto, storage paths, and guarded actions (Reset Default Profiles, Clear Simulation History) with confirmation dialogs.
 
 ---
 
-## 14. Future Enhancements
+## 9. UI/UX Design System
 
-- Graphical user interface (GUI)
-- More complex virtual personalities
-- Multi-character interaction
-- Virtual society simulation
-- Advanced scenario generation
-- Visual behavioral analytics
-- More sophisticated mathematical decision models
+- **Visual Direction:** Modern, minimal, analytical, dark-navy desktop aesthetic.
+- **Color Palette:**
+  - Main Background: `#101827`
+  - Card / Panel Surface: `#1D2B40`
+  - Elevated Surface / Modal: `#26364D`
+  - Primary Blue: `#3478F6`
+  - Success: `#16B894`
+  - Warning: `#F5A623`
+  - Danger: `#E45B68`
+  - Primary Text: `#F4F7FB`
+  - Secondary Text: `#9BAAC0`
+- **Typography:** Inter / Segoe UI (`24–28px` page titles, `17–20px` section headings, `13–15px` body).
 
 ---
 
-## 15. Project Motto
+## 10. REST API Contract (C++17 Crow Server)
 
-**"Every Decision Leaves a Pattern. Every Pattern Tells a Story."**
+| Method & Endpoint | Description |
+|---|---|
+| `GET /api/health` | Server health, version, and engine status |
+| `GET /api/dashboard` | Aggregated statistics, attribute averages, scenario counts, recent history |
+| `GET /api/profiles` | List active profiles (with optional metadata) |
+| `POST /api/profiles` | Create new virtual profile |
+| `PUT /api/profiles/:id` | Update profile attributes |
+| `DELETE /api/profiles/:id` | Deactivate profile (preserving history) |
+| `POST /api/profiles/reset` | Reset to 4 default archetype profiles |
+| `GET /api/scenarios` | List all 5 predefined scenarios + 2D weight matrices |
+| `PUT /api/scenarios/:id` | Update environmental conditions for current session |
+| `POST /api/scenarios/reset` | Reset scenarios to predefined defaults |
+| `POST /api/simulate` | Run standard simulation via `evaluateDecision()` (optional save/state update) |
+| `POST /api/simulate/butterfly` | Run controlled A/B Butterfly Effect comparison |
+| `POST /api/simulate/compare` | Compare 2+ profiles in the same scenario |
+| `POST /api/simulate/batch` | Evaluate all active profiles against one scenario |
+| `GET /api/analysis/profile/:id` | Pattern frequency, repeat rate, state trends, and experience impact tiers |
+| `GET /api/history` | List simulation history records |
+| `DELETE /api/history/:index` | Delete a specific history entry |
+| `DELETE /api/history` | Clear simulation history (confirmed in UI) |
+| `GET /api/reports` | List saved `.txt` reports in `data/reports/` |
+| `GET /api/reports/:filename` | Read contents of a saved report |
+| `POST /api/reports` | Generate and save a `.txt` report (Simulation / Butterfly / Comparison / Dossier) |
 
 ---
 
-**Project Name:** ECHO  
-**Full Title:** Human Behavior & Decision Simulation System  
-**Technology:** C++  
-**Development Approach:** Modular, Rule-Based Simulation  
-**Project Version:** 1.0
+## 11. Codebase Structure
+
+```
+ECHO/
+├── src/                    # Existing C++17 core engine + Crow API server
+│   ├── common.h
+│   ├── utils.h / .cpp
+│   ├── profile.h / .cpp
+│   ├── scenario.h / .cpp
+│   ├── decision.h / .cpp
+│   ├── analysis.h / .cpp
+│   ├── simulation.h / .cpp
+│   ├── fileio.h / .cpp
+│   ├── ui.h / .cpp
+│   ├── main.cpp            # Preserved ECHO 1.0 Console Application entrypoint
+│   └── api_server.cpp      # ECHO 2.0 Crow REST API Server entrypoint
+├── third_party/            # Header-only Crow + Standalone Asio
+├── frontend/               # React + Vite + MUI + Recharts application
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── api/
+│       ├── theme/
+│       ├── components/
+│       └── pages/
+├── data/                   # Shared persistent storage (profiles, history, reports)
+├── Makefile
+├── build.bat
+├── start_echo2.bat         # Builds & launches Crow C++ backend + React frontend
+└── PRD.md
+```
+
+---
+
+## 12. Team Responsibilities
+
+| Member | Primary Responsibility |
+|---|---|
+| **Umer Suleman — Leader** | Application architecture, Crow REST API integration, Dashboard, Simulation Workspace |
+| **Uzair Ali Pirzada** | Human Profile Management, Scenario Library, UI Components & Theme |
+| **Abdullah Khan** | Simulation Results, Butterfly Effect, Profile Comparison, Behavioral Analytics & Testing |

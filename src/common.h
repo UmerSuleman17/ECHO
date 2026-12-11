@@ -65,6 +65,10 @@ struct HistoryRecord {
     int  energyAtTime;
     int  curiosityAtTime;
     int  experienceAtTime;
+    long long simulationId;
+    int  scores[MAX_ACTIONS];
+    int  rawScores[MAX_ACTIONS];
+    bool hasScores;
     char timestamp[25];
 };
 

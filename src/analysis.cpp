@@ -5,6 +5,15 @@
 #include <iostream>
 #include <iomanip>
 #include <cstring>
+#include <chrono>
+
+static long long createSimulationId() {
+    static long long lastId = 0;
+    const long long now = std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count();
+    lastId = (now > lastId) ? now : lastId + 1;
+    return lastId;
+}
 
 void recordHistory(HistoryRecord history[], int& count, const DecisionResult& r, const Profile& p, const Scenario& s) {
     if (count >= MAX_HISTORY) {
@@ -14,7 +23,9 @@ void recordHistory(HistoryRecord history[], int& count, const DecisionResult& r,
         count = MAX_HISTORY - 1;
     }
 
-    HistoryRecord rec;
+    HistoryRecord rec{};
+    rec.simulationId = createSimulationId();
+    rec.hasScores = true;
     rec.profileId = r.profileId;
     std::strncpy(rec.profileName, p.name, 49);
     rec.profileName[49] = '\0';
@@ -33,6 +44,10 @@ void recordHistory(HistoryRecord history[], int& count, const DecisionResult& r,
     rec.energyAtTime     = p.energy;
     rec.curiosityAtTime  = p.curiosity;
     rec.experienceAtTime = p.experience;
+    for (int i = 0; i < MAX_ACTIONS; i++) {
+        rec.scores[i] = i < s.actionCount ? r.scores[i] : -1;
+        rec.rawScores[i] = i < s.actionCount ? r.rawScores[i] : -1;
+    }
 
     getCurrentTimestamp(rec.timestamp, sizeof(rec.timestamp));
     history[count++] = rec;

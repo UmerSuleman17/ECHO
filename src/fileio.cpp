@@ -11,6 +11,12 @@
 #include <cstring>
 #include <filesystem>
 #include <iomanip>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 static const char* PROFILES_FILE = "data/profiles.txt";
 static const char* HISTORY_FILE  = "data/history.txt";
@@ -21,6 +27,17 @@ static void ensureDirs() {
         std::filesystem::create_directories("data");
         std::filesystem::create_directories(REPORTS_DIR);
     } catch (...) { /* best effort */ }
+}
+
+bool isValidReportPrefix(const char* prefix) {
+    if (!prefix) return false;
+    const std::string value(prefix);
+    if (value.empty() || value.size() > 20) return false;
+    for (unsigned char ch : value) {
+        if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+              (ch >= '0' && ch <= '9') || ch == '_' || ch == '-')) return false;
+    }
+    return true;
 }
 
 bool saveProfiles(const Profile profiles[], int count) {
@@ -69,8 +86,57 @@ bool saveHistoryRecord(const HistoryRecord& rec) {
         << rec.chosenAction << '|' << rec.actionName << '|'
         << rec.fearAtTime << '|' << rec.trustAtTime << '|'
         << rec.stressAtTime << '|' << rec.energyAtTime << '|'
-        << rec.curiosityAtTime << '|' << rec.experienceAtTime << '|'
-        << rec.timestamp << '\n';
+        << rec.curiosityAtTime << '|' << rec.experienceAtTime;
+    if (rec.hasScores) {
+        out << '|' << rec.simulationId;
+        for (int i = 0; i < MAX_ACTIONS; i++) out << '|' << rec.scores[i];
+        for (int i = 0; i < MAX_ACTIONS; i++) out << '|' << rec.rawScores[i];
+    }
+    out << '|' << rec.timestamp << '\n';
+    out.flush();
+    return static_cast<bool>(out);
+}
+
+bool rewriteHistory(const HistoryRecord history[], int count) {
+    ensureDirs();
+    const std::string tempPath = std::string(HISTORY_FILE) + ".tmp";
+    {
+        std::ofstream out(tempPath, std::ios::trunc);
+        if (!out) return false;
+        for (int i = 0; i < count; i++) {
+            const HistoryRecord& rec = history[i];
+            out << rec.profileId << '|' << rec.profileName << '|'
+                << rec.scenarioId << '|' << rec.scenarioName << '|'
+                << rec.chosenAction << '|' << rec.actionName << '|'
+                << rec.fearAtTime << '|' << rec.trustAtTime << '|'
+                << rec.stressAtTime << '|' << rec.energyAtTime << '|'
+                << rec.curiosityAtTime << '|' << rec.experienceAtTime;
+            if (rec.hasScores) {
+                out << '|' << rec.simulationId;
+                for (int j = 0; j < MAX_ACTIONS; j++) out << '|' << rec.scores[j];
+                for (int j = 0; j < MAX_ACTIONS; j++) out << '|' << rec.rawScores[j];
+            }
+            out << '|' << rec.timestamp << '\n';
+        }
+        out.flush();
+        if (!out) {
+            out.close();
+            std::error_code ignored;
+            std::filesystem::remove(tempPath, ignored);
+            return false;
+        }
+    }
+
+#ifdef _WIN32
+    if (!MoveFileExA(tempPath.c_str(), HISTORY_FILE,
+                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+#else
+    if (std::rename(tempPath.c_str(), HISTORY_FILE) != 0) {
+#endif
+        std::error_code ignored;
+        std::filesystem::remove(tempPath, ignored);
+        return false;
+    }
     return true;
 }
 
@@ -81,13 +147,40 @@ bool loadHistory(HistoryRecord history[], int& count) {
     std::string line;
     while (std::getline(in, line) && count < MAX_HISTORY) {
         if (line.empty()) continue;
-        HistoryRecord rec;
+        HistoryRecord rec{};
+        for (int i = 0; i < MAX_ACTIONS; i++) {
+            rec.scores[i] = -1;
+            rec.rawScores[i] = -1;
+        }
         char pName[50] = {0};
         char sName[60] = {0};
         char aName[40] = {0};
         char ts[25] = {0};
 
+        long long simulationId = 0;
+        int scores[MAX_ACTIONS] = {-1, -1, -1, -1, -1};
+        int rawScores[MAX_ACTIONS] = {-1, -1, -1, -1, -1};
         int matched = std::sscanf(line.c_str(),
+            "%d|%49[^|]|%d|%59[^|]|%d|%39[^|]|%d|%d|%d|%d|%d|%d|%lld|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%24[^\n]",
+            &rec.profileId, pName,
+            &rec.scenarioId, sName,
+            &rec.chosenAction, aName,
+            &rec.fearAtTime, &rec.trustAtTime, &rec.stressAtTime,
+            &rec.energyAtTime, &rec.curiosityAtTime, &rec.experienceAtTime,
+            &simulationId,
+            &scores[0], &scores[1], &scores[2], &scores[3], &scores[4],
+            &rawScores[0], &rawScores[1], &rawScores[2], &rawScores[3], &rawScores[4],
+            ts);
+
+        if (matched >= 24) {
+            rec.simulationId = simulationId;
+            rec.hasScores = true;
+            std::memcpy(rec.scores, scores, sizeof(scores));
+            std::memcpy(rec.rawScores, rawScores, sizeof(rawScores));
+        } else {
+            rec.simulationId = 0;
+            rec.hasScores = false;
+            matched = std::sscanf(line.c_str(),
             "%d|%49[^|]|%d|%59[^|]|%d|%39[^|]|%d|%d|%d|%d|%d|%d|%24[^\n]",
             &rec.profileId, pName,
             &rec.scenarioId, sName,
@@ -96,20 +189,26 @@ bool loadHistory(HistoryRecord history[], int& count) {
             &rec.energyAtTime, &rec.curiosityAtTime, &rec.experienceAtTime,
             ts);
 
-        // Fallback for older format if ever needed
-        if (matched < 13) {
-            int oldMatched = std::sscanf(line.c_str(),
-                "%d|%d|%d|%d|%d|%d|%24[^\n]",
-                &rec.profileId, &rec.scenarioId, &rec.chosenAction,
-                &rec.fearAtTime, &rec.stressAtTime, &rec.energyAtTime, ts);
-            if (oldMatched < 7) continue;
-            std::snprintf(rec.profileName, sizeof(rec.profileName), "Profile #%d", rec.profileId);
-            std::snprintf(rec.scenarioName, sizeof(rec.scenarioName), "Scenario #%d", rec.scenarioId);
-            std::snprintf(rec.actionName, sizeof(rec.actionName), "Action #%d", rec.chosenAction + 1);
-            rec.trustAtTime = 50;
-            rec.curiosityAtTime = 50;
-            rec.experienceAtTime = 0;
-        } else {
+            if (matched < 13) {
+                int oldMatched = std::sscanf(line.c_str(),
+                    "%d|%d|%d|%d|%d|%d|%24[^\n]",
+                    &rec.profileId, &rec.scenarioId, &rec.chosenAction,
+                    &rec.fearAtTime, &rec.stressAtTime, &rec.energyAtTime, ts);
+                if (oldMatched < 7) continue;
+                std::snprintf(rec.profileName, sizeof(rec.profileName), "Profile #%d", rec.profileId);
+                std::snprintf(rec.scenarioName, sizeof(rec.scenarioName), "Scenario #%d", rec.scenarioId);
+                std::snprintf(rec.actionName, sizeof(rec.actionName), "Action #%d", rec.chosenAction + 1);
+                rec.trustAtTime = 50;
+                rec.curiosityAtTime = 50;
+                rec.experienceAtTime = 0;
+            } else {
+                std::snprintf(rec.profileName, sizeof(rec.profileName), "%s", pName);
+                std::snprintf(rec.scenarioName, sizeof(rec.scenarioName), "%s", sName);
+                std::snprintf(rec.actionName, sizeof(rec.actionName), "%s", aName);
+            }
+        }
+
+        if (matched >= 13 || rec.hasScores) {
             std::snprintf(rec.profileName, sizeof(rec.profileName), "%s", pName);
             std::snprintf(rec.scenarioName, sizeof(rec.scenarioName), "%s", sName);
             std::snprintf(rec.actionName, sizeof(rec.actionName), "%s", aName);
@@ -123,18 +222,39 @@ bool loadHistory(HistoryRecord history[], int& count) {
 }
 
 int saveReport(const char* text, const char* prefix) {
+    if (!text || !isValidReportPrefix(prefix)) return -1;
     ensureDirs();
     int number = 1;
-    char path[128];
+    std::filesystem::path reportDir(REPORTS_DIR);
+    reportDir = reportDir.lexically_normal();
+    std::filesystem::path path;
     while (true) {
-        std::snprintf(path, sizeof(path), "%s/%s_%03d.txt", REPORTS_DIR, prefix, number);
-        std::ifstream test(path);
+        char suffix[24];
+        std::snprintf(suffix, sizeof(suffix), "%03d", number);
+        const std::string filename = std::string(prefix) + "_" + suffix + ".txt";
+        path = (reportDir / filename).lexically_normal();
+        if (path.parent_path() != reportDir) return -1;
+        std::error_code pathError;
+        const auto resolvedReportDir = std::filesystem::weakly_canonical(reportDir, pathError);
+        if (pathError) return -1;
+        const auto resolvedParent = std::filesystem::weakly_canonical(path.parent_path(), pathError);
+        if (pathError || resolvedParent != resolvedReportDir) return -1;
+        const auto resolvedPath = std::filesystem::weakly_canonical(path, pathError);
+        if (pathError || resolvedPath.parent_path() != resolvedReportDir) return -1;
+        std::ifstream test(path.string());
         if (!test.good()) break;
         number++;
     }
-    std::ofstream out(path);
+    std::ofstream out(path.string(), std::ios::trunc);
     if (!out) return -1;
     out << text;
+    out.flush();
+    if (!out) {
+        out.close();
+        std::error_code ignored;
+        std::filesystem::remove(path, ignored);
+        return -1;
+    }
     return number;
 }
 

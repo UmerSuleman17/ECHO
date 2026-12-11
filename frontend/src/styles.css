@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  background: #101827;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+::selection {
+  color: #fff;
+  background: #3478f6;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .echo-print-dialog,
+  .echo-print-dialog * {
+    visibility: visible !important;
+  }
+
+  .echo-print-dialog {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+  }
+
+  .echo-print-dialog .MuiDialog-paper {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  .echo-print-dialog .MuiDialogTitle-root,
+  .echo-print-dialog .MuiDialogContent-root,
+  .echo-print-dialog .echo-print-content {
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  .echo-print-actions {
+    display: none !important;
+  }
+}

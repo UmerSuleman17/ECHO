@@ -6,7 +6,9 @@
 bool saveProfiles(const Profile profiles[], int count);
 bool loadProfiles(Profile profiles[], int& count);
 bool saveHistoryRecord(const HistoryRecord& rec);
+bool rewriteHistory(const HistoryRecord history[], int count);
 bool loadHistory(HistoryRecord history[], int& count);
+bool isValidReportPrefix(const char* prefix);
 int  saveReport(const char* text, const char* prefix = "report");
 void listReports();
 void viewReport(const char* filename);
